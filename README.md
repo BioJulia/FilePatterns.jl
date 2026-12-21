@@ -1,9 +1,9 @@
 # FilePatterns.jl
 
-[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://kescobo.github.io/FilePatterns.jl/stable/)
-[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://kescobo.github.io/FilePatterns.jl/dev/)
-[![CI](https://github.com/kescobo/FilePatterns.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/kescobo/FilePatterns.jl/actions/workflows/CI.yml?query=branch%3Amain)
-[![codecov](https://codecov.io/gh/kescobo/FilePatterns.jl/graph/badge.svg)](https://codecov.io/gh/kescobo/FilePatterns.jl)
+[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://biojulia.dev/FilePatterns.jl/stable/)
+[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://biojulia.dev/FilePatterns.jl/dev/)
+[![CI](https://github.com/BioJulia/FilePatterns.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/BioJulia/FilePatterns.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![codecov](https://codecov.io/gh/BioJulia/FilePatterns.jl/graph/badge.svg)](https://codecov.io/gh/BioJulia/FilePatterns.jl)
 [![code style: runic](https://img.shields.io/badge/code_style-%E1%9A%B1%E1%9A%A2%E1%9A%BE%E1%9B%81%E1%9A%B2-black)](https://github.com/fredrikekre/Runic.jl)
 [![Aqua QA](https://juliatesting.github.io/Aqua.jl/dev/assets/badge.svg)](https://github.com/JuliaTesting/Aqua.jl)
 

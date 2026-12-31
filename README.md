@@ -7,9 +7,11 @@
 [![code style: runic](https://img.shields.io/badge/code_style-%E1%9A%B1%E1%9A%A2%E1%9A%BE%E1%9B%81%E1%9A%B2-black)](https://github.com/fredrikekre/Runic.jl)
 [![Aqua QA](https://juliatesting.github.io/Aqua.jl/dev/assets/badge.svg)](https://github.com/JuliaTesting/Aqua.jl)
 
-FilePatterns.jl finds the files in a directory whose names match a regular
-expression or a simple template, and returns one `NamedTuple` per file holding
-the file name, its directory, and the value of every named capture. The result
+FilePatterns.jl finds files whose names match a regular expression, a simple
+template, or a supported Glob.jl pattern, and returns one `NamedTuple` per file
+holding the file name, its directory, and the value of every named capture.
+Loading Glob.jl enables an extension for literal path components with one `*`
+wildcard, returned as `glob`. The result
 is a [Tables.jl](https://github.com/JuliaData/Tables.jl) row table, ready for
 `DataFrame`. Options let you keep only some combinations of capture values
 (`select`), check that every expected combination is present (`require`), and

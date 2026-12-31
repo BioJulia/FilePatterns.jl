@@ -12,6 +12,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Pattern`, as a sorted vector of `NamedTuple`s with `filename`, `directory`
   and one `String` field per named capture.
 - `Pattern` templates with `<name>` captures and per-capture regexes.
+- A Glob.jl package extension for patterns with literal path components and one
+  `*` wildcard, returned as the `glob` field.
 - `strict` and `recursive` options.
 - `distinct` option, on by default, throwing `DuplicateMatchesError` when two or
   more files share the values of every named capture.

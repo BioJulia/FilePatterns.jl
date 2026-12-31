@@ -55,6 +55,31 @@ Write `<<` for a literal `<`. Capture names must be valid identifiers (letters,
 digits and underscores, not starting with a digit, as PCRE requires) and may
 not repeat.
 
+## Glob patterns
+
+Loading [Glob.jl](https://github.com/vtjnash/Glob.jl) activates a small package
+extension. It supports non-empty literal path components and exactly one `*`
+wildcard in one component. Glob.jl performs the matching; the text matched by
+`*` is returned as `glob`:
+
+```jldoctest manual
+julia> using Glob
+
+julia> filesearch(glob"S*_R1.fastq.gz", "reads")
+2-element Vector{@NamedTuple{filename::String, directory::String, glob::String}}:
+ (filename = "S1_R1.fastq.gz", directory = "reads", glob = "1")
+ (filename = "S2_R1.fastq.gz", directory = "reads", glob = "2")
+```
+
+For example, `filesearch(glob"a/*.ext", dir)` searches `dir/a` and returns the
+part before `.ext` as `glob`. A wildcard can instead be in a directory component,
+as in `glob"*/sample.ext"`. Other wildcards, multiple wildcard components,
+globstars, regular-expression components, and non-default match flags throw an
+`ArgumentError`; this extension intentionally does not implement a second glob
+parser. Only files are returned, sorted by `(directory, filename)`. The
+extension currently accepts only `pattern` and `dir`; `select` and `require`
+are not yet supported for glob searches.
+
 ## Strict and non-strict matching
 
 By default the pattern must match the whole file name. Pass `strict = false` to
@@ -205,8 +230,9 @@ ERROR: MissingMatchesError: 2 expected combinations have no matching file in "fa
 - **Captures are strings.** Parse them yourself, for example
   `parse(Int, m.R)`. A group that did not take part in the match is `""`, the
   same as a group that matched empty text.
-- **Only base names are matched.** Directory names are never part of the match;
-  use `recursive = true` and the `directory` field instead.
+- **Regex and template patterns only match base names.** Directory names are
+  never part of those matches; use `recursive = true` and the `directory` field
+  instead. Glob patterns can include literal or single-star directory components.
 - **A `NamedTuple` is always a product spec**, even a `NamedTuple` of vectors.
   Wrap it in `Tables.rowtable` to pass rows.
 - **Symlinked directories are not followed** during recursion.

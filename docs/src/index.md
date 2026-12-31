@@ -1,8 +1,8 @@
 # FilePatterns.jl
 
-FilePatterns.jl finds the files in a directory whose names match a regular
-expression or a simple template, and returns one `NamedTuple` per file holding
-the file name, its directory, and the value of every named capture. The result
+FilePatterns.jl finds files whose names match a regular expression, a simple
+template, or a supported Glob.jl pattern, and returns one `NamedTuple` per file
+holding the file name, its directory, and the value of every named capture. The result
 is a [Tables.jl](https://github.com/JuliaData/Tables.jl) row table, ready for
 `DataFrame`. Options let you keep only some combinations of capture values
 (`select`), check that every expected combination is present (`require`), and
@@ -59,8 +59,10 @@ reference.
 (including per-directory `Regex` components) and returns the matching paths as
 strings. FilePatterns.jl instead extracts the named captures of a regex or
 template from each matching file name and returns them as table rows, with
-options to filter and validate the combinations found. It does not support glob
-syntax.
+options to filter and validate the combinations found. When Glob.jl is loaded,
+a small extension also accepts glob patterns with literal path components and
+exactly one `*` wildcard, returning the wildcard text in a `glob` field. See
+[Glob patterns](@ref) for the supported syntax and an example.
 
 ## Roadmap
 

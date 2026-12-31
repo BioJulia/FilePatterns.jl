@@ -3,7 +3,8 @@
 
 Find files whose names match a regex or a template, and return the matches as
 a Tables.jl row table of `NamedTuple`s holding each file's name, its directory,
-and the values of the named captures.
+and the values of the named captures. Loading Glob.jl also enables a small
+extension for glob patterns with one `*` wildcard.
 
 See [`filesearch`](@ref), [`Pattern`](@ref), [`MissingMatchesError`](@ref) and
 [`DuplicateMatchesError`](@ref).
